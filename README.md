@@ -30,8 +30,10 @@ Events live in `constants/events.ts`; country geometry in
 
 **Requirements**
 
-- Node 18 or 24 (both are known to build this; the Nuxt RC warns on anything
-  above 19 but works).
+- **Node 24** (`engines.node` pins it, and it is what this was last built and
+  deployed with). The Nuxt RC and nitropack print EBADENGINE warnings above
+  Node 19 — they are warnings, the build passes. Node 18 also works if you
+  need it locally.
 - The two tarballs at the repo root are real dependencies: `package.json`
   resolves `gsap` and `three-globe` from `gsap-bonus.tgz` and
   `threeglobe-custom.tgz` via `file:` specifiers. `gsap-bonus.tgz` is a GSAP
