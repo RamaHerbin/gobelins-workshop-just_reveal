@@ -19,3 +19,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Third-party notices
+
+- gsap-bonus.tgz is a GreenSock Club bundle. It is NOT MIT and is not covered
+  by the licence above; its use is governed by the GreenSock licence you hold.
+  See https://gsap.com/licensing/
+- threeglobe-custom.tgz is a fork of three-globe 2.24.10, MIT,
+  Copyright (c) Vasco Asturiano.
+- three.js is MIT, Copyright (c) three.js authors.
+- The "Now" and "New York" typefaces in assets/fonts/ ship under their own
+  terms; "New York" is marked personal use.
+- Event text and source links are derived from AFP and other press reporting
+  and remain the property of their publishers.
+

@@ -17,9 +17,20 @@ export default defineNuxtConfig({
       title: "Just Reveal - Gobelins / AFP",
       meta: [
         { name: "description", content: "Interactive cartography" },
+        { property: "og:title", content: "Just Reveal - Gobelins / AFP" },
+        {
+          property: "og:description",
+          content:
+            "Cartographie interactive des bonnes nouvelles de 2020-2022.",
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:image", content: "/og.jpg" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:image", content: "/og.jpg" },
       ],
-      // Inert under ssr:false: the served document carries no head tags at all
-      // at this Nuxt RC. Kept so it starts working the day prerendering is on.
+      // Note: under ssr:false at this Nuxt RC the served document carries no
+      // head tags at all, so the og:/twitter: pairs above and this noscript
+      // are groundwork -- crawlers will not see them until prerendering is on.
       noscript: [{ children: "Javascript is required" }],
     },
   },
