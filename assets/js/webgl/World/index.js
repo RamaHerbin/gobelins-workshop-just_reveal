@@ -9,7 +9,6 @@ export default class World {
     this.renderer = _option.renderer;
     this.camera = _option.camera;
     this.$canvas = _option.$canvas;
-    this.time = _option.time;
     this.sizes = _option.sizes;
 
     this.container = new THREE.Object3D();
@@ -46,8 +45,8 @@ export default class World {
   }
 
   setupLights() {
-    // const ambientLight = new THREE.AmbientLight( 0xcccccc, 0.5 );
-    // this.scene.instance.add( ambientLight );
+
+
 
     const firstLight = new THREE.DirectionalLight(0x00043d, 0.4);
     this.scene.instance.add(firstLight);
