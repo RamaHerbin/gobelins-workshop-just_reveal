@@ -19,7 +19,6 @@ export default class World {
     this.setupSkyBox();
     this.setupLights();
     this.setupBg();
-    this.setupSkyBox();
   }
 
   setupGlobe() {
