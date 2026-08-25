@@ -1,5 +1,7 @@
 import * as THREE from "three";
 
+const TINT = 0x474734;
+
 export default class Sky {
 
     constructor(_option) {
@@ -23,12 +25,13 @@ export default class Sky {
         const left = new THREE.TextureLoader().load("/img/skybox_v4/skybox_v4_3.jpg");
 
 
-        skyboxArray.push(new THREE.MeshBasicMaterial({map: front}));
-        skyboxArray.push(new THREE.MeshBasicMaterial({map: back}))
-        skyboxArray.push(new THREE.MeshBasicMaterial({map: up}))
-        skyboxArray.push(new THREE.MeshBasicMaterial({map: down}))
-        skyboxArray.push(new THREE.MeshBasicMaterial({map: right}))
-        skyboxArray.push(new THREE.MeshBasicMaterial({map: left}))
+        // The source tiles are a bright blue nebula. TINT multiplies them down
+        // to the near-black sky the design calls for, without re-authoring the
+        // six textures.
+        const tint = new THREE.Color(TINT);
+        for (const map of [front, back, up, down, right, left]) {
+            skyboxArray.push(new THREE.MeshBasicMaterial({map, color: tint}))
+        }
 
         const skybox = new THREE.Mesh(skyboxGeo, skyboxArray)
 

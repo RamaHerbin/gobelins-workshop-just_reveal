@@ -6,6 +6,9 @@ import ThreeGlobe from "three-globe";
 import { COLORS } from "~~/constants"
 import { removeAccents } from "~~/utils/typo"
 
+const ELEVATION_MAP = "/img/elevation_map_13_40-100.webp";
+const TOPOLOGY_MAP = "/img/earth-topology.png";
+
 export default class Globe {
   /*
    * @constructor
@@ -44,26 +47,35 @@ export default class Globe {
       waitForGlobeReady: true,
       animateIn: true,
     })
-      .bumpImageUrl("/img/elevation_map_13_40-100.webp")
-      .polygonAltitude(0.03)
-      .polygonStrokeColor(() => "#ffffff")
+      .bumpImageUrl(TOPOLOGY_MAP)
       .showAtmosphere(true)
-      .atmosphereColor("#308D98")
-      .atmosphereAltitude(0.5)
-      .hexPolygonColor("#ffffff");
+      .atmosphereColor("#5FB6D4")
+      .atmosphereAltitude(0.32);
+
+    const countries = await fetch("/data/countries.json").then((r) => r.json());
+
+    this.globe
+      .polygonsData(countries.features)
+      .polygonAltitude(0.02)
+      .polygonCapColor(() => "rgba(0, 0, 0, 0)")
+      .polygonSideColor(() => "rgba(0, 0, 0, 0)")
+      .polygonStrokeColor(() => "#8ea3b8");
 
     let loader = new THREE.TextureLoader();
+    const elevation = loader.load(ELEVATION_MAP);
 
     const globeMaterial = this.globe.globeMaterial();
-    globeMaterial.color = new THREE.Color(0xffffff);
-    globeMaterial.emissive = new THREE.Color(0xffffff);
-    globeMaterial.emissiveIntensity = 0.3;
+    // The elevation map is white-ish land on black ocean, so using it as the
+    // colour map is what separates the two. Everything else stays dark and
+    // lets the three directional lights carve the relief.
+    globeMaterial.map = elevation;
+    globeMaterial.color = new THREE.Color(0x8d9aa8);
+    globeMaterial.emissive = new THREE.Color(0x0a1826);
+    globeMaterial.emissiveIntensity = 0.55;
     globeMaterial.shininess = 0.2;
 
-    const displacement = await loader.load("/img/elevation_map_13_40-100.webp");
-
-    globeMaterial.displacementMap = displacement;
-    globeMaterial.displacementScale = 4;
+    globeMaterial.displacementMap = elevation;
+    globeMaterial.displacementScale = 1.2;
     globeMaterial.displacementBias = 0.3;
     globeMaterial.lights = true;
 
@@ -105,9 +117,8 @@ export default class Globe {
 
     const ringColor = COLORS.find(el => el.label === removeAccents(currentData.type))?.hex.primary;
     const ringRgb = hexRgb(ringColor);
-    const higherNumber = Math.min(...[ringRgb.red, ringRgb.green, ringRgb.blue]);
 
-    const colorInterpolator = t => `rgba(${ringRgb.red - higherNumber}, ${ringRgb.green - higherNumber}, ${ringRgb.blue - higherNumber}, ${1 - t})`;
+    const colorInterpolator = t => `rgba(${ringRgb.red}, ${ringRgb.green}, ${ringRgb.blue}, ${1 - t})`;
 
     const globeCenter = this.scene.instance.localToWorld(new THREE.Vector3(0, 0, 0)); // translate from local to world coords
 
