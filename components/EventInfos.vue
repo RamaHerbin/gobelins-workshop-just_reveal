@@ -22,8 +22,7 @@
 import { removeAccents } from '../utils/typo';
 import gsap from 'gsap/all';
 import CustomEase from 'gsap/CustomEase';
-import { shortswooshSound, animalSound, VoxSound1, VoxSound2, VoxSound3 } from './Soundsystem';
-// import { EVENTS } from '~~/constants';
+import { shortswooshSound, VoxSound1, VoxSound2, VoxSound3 } from './Soundsystem';
 
 const currentEvent = useCurrentEvent();
 const random = useRandom();
@@ -87,15 +86,6 @@ watch(
               VoxSound1.play();
               break;
           }
-
-          // if (VoxSound.play()) {
-          //   VoxSound.stop();
-          // };
-
-
-          // const sound = VoxSound.play();
-          // VoxSound.play(sound);
-
         }
       }
     );

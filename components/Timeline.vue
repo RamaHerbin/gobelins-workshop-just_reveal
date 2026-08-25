@@ -54,8 +54,7 @@ import { useDebounceFn, useThrottleFn } from '@vueuse/core';
 import { MONTHS } from '../constants/dates';
 import { removeAccents } from '../utils/typo';
 
-import {Howl, Howler} from 'howler';
-import { scrollSound , longswooshSound, shortswooshSound, VoxSound } from './Soundsystem';
+import { scrollSound, shortswooshSound } from './Soundsystem';
 
 
 

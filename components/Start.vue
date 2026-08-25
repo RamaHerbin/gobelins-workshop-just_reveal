@@ -20,7 +20,7 @@
 <script setup>
 
 import gsap, { Draggable } from 'gsap/all';
-import { bgSound, startSound, } from './Soundsystem';
+import { bgSound } from './Soundsystem';
 
 
 const emit = defineEmits(['onHideStart']);
