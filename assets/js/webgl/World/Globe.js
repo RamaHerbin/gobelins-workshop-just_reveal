@@ -7,7 +7,7 @@ import { COLORS } from "~~/constants"
 import { removeAccents } from "~~/utils/typo"
 
 const ELEVATION_MAP = "/img/elevation_map_13_40-100.webp";
-const TOPOLOGY_MAP = "/img/earth-topology.png";
+const TOPOLOGY_MAP = "/img/earth-topology.webp";
 
 export default class Globe {
   /*
