@@ -29,10 +29,14 @@ const random = useRandom();
 const isViewDetail = useDetailView();
 const scoppedEvent = ref(undefined);
 
+// Two watchers deliberately share the .event-infos opacity: this one reveals
+// the card once, the next one cross-fades it on every event change. Their
+// declaration order is what composes the slide-in -- do not merge or reorder,
+// and do not add overwrite:true.
 watch(
   () => isViewDetail.value,
-  (data, prevData) => {
-    data ? animIn() : animOut()
+  (isDetail) => {
+    if (isDetail) animIn();
   }
 );
 
@@ -96,10 +100,6 @@ const animIn = () => {
   gsap.fromTo('.event-infos', {x: 40, opacity: 0}, {x: 0, opacity: 1, duration: 0.8});
 }
 
-const animOut = () => {
-  gsap.fromTo('.event-infos', {x: 0, opacity: 1}, {x: 40, opacity: 0, duration: 0.8});
-}
-
 const getFormattedDate = (date) => {
   const addLeadingZero = s => String(s).length <= 1 ? `0${s}` : s;
   return `${addLeadingZero(date.getDate())}.${addLeadingZero(date.getMonth() + 1)}.${date.getFullYear()}`;
@@ -144,14 +144,14 @@ const getFormattedLink = (link) => {
   max-width: 495px;
   opacity: 0;
 
-  &.active {
-    opacity: 1;
-  }
-
+  // --color-secondary / --color-tertiary exist in $colors but nothing reads
+  // them, so only primary is emitted.
   @each $color-label, $degrees in $colors {
     &--c-#{$color-label} {
       @each $degree-label, $degree in $degrees {
-        --color-#{$degree-label}: #{$degree};
+        @if $degree-label == 'primary' {
+          --color-#{$degree-label}: #{$degree};
+        }
       }
     }
   }
@@ -178,10 +178,6 @@ const getFormattedLink = (link) => {
     font-size: 14px;
     letter-spacing: 0.5px;
     color: var(--color-primary);
-  }
-
-  &__time {
-    font-size: 18px;
   }
 
   &__description {
