@@ -52,11 +52,19 @@ npm run preview      # serve the build
 ## Deployment
 
 `ssr: false` means there is nothing to render on a server, so Vercel serves
-`.output/public` as plain static files — see `vercel.json`. That is not just
-tidiness: nitropack 0.6.1 hardcodes `runtime: "nodejs16.x"` into the serverless
-function its `vercel` preset emits, and Vercel no longer accepts that runtime.
-There is no config knob for it at this version, and going static sidesteps the
-function entirely.
+`.output/public` as plain static files — see `vercel.json`. Two traps live here,
+both from nitropack 0.6.1:
+
+- Its `vercel` preset hardcodes `runtime: "nodejs16.x"` into the serverless
+  function it emits, and Vercel no longer accepts that runtime. There is no
+  config knob for it at this version.
+- Nitro picks that preset by **sniffing the environment** (`VERCEL=1`), not from
+  Vercel's framework setting. So even with framework detection off, a build on
+  Vercel silently writes `.vercel/output/static` instead of `.output/public`.
+
+Hence the explicit `NITRO_PRESET=node-server` in the build command: it pins the
+output path regardless of where the build runs. Reproduce either failure locally
+with `VERCEL=1 npm run generate`.
 
 ## Credits
 
