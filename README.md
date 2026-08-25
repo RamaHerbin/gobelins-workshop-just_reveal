@@ -45,9 +45,18 @@ Events live in `constants/events.ts`; country geometry in
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm run build        # production build
-npm run preview      # serve the production build
+npm run generate     # static build -> .output/public (this is what deploys)
+npm run preview      # serve the build
 ```
+
+## Deployment
+
+`ssr: false` means there is nothing to render on a server, so Vercel serves
+`.output/public` as plain static files — see `vercel.json`. That is not just
+tidiness: nitropack 0.6.1 hardcodes `runtime: "nodejs16.x"` into the serverless
+function its `vercel` preset emits, and Vercel no longer accepts that runtime.
+There is no config knob for it at this version, and going static sidesteps the
+function entirely.
 
 ## Credits
 
