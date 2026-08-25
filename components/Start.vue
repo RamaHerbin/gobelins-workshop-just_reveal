@@ -2,6 +2,8 @@
   <div class='start' ref='divRef'>
     <div class='start__title'>
       <h1>
+        <!-- .hide-span has no CSS rule: it is the GSAP target below, translated
+             into view 6.6s after mount. Removing it hides the title for good. -->
         <span class='hide-span'>Good news around the world</span>
       </h1>
       <span class='start__title__subtitle'>2020 — 2022</span>
@@ -20,12 +22,11 @@
 <script setup>
 
 import gsap, { Draggable } from 'gsap/all';
-import { bgSound, startSound, } from './Soundsystem';
+import { bgSound } from './Soundsystem';
 
 
 const emit = defineEmits(['onHideStart']);
 
-let dragObject = null;
 let divRef = ref(null);
 let isDraging = false;
 
@@ -38,7 +39,7 @@ onMounted(() => {
     });
   }, 6600);
 
-  dragObject = Draggable.create(divRef.value, {
+  Draggable.create(divRef.value, {
     type:"y",
     inertia: true,
     bounds: {minX: 0},

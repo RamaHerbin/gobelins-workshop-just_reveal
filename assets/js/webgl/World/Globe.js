@@ -3,10 +3,11 @@ import { gsap } from "gsap";
 import hexRgb from 'hex-rgb';
 import ThreeGlobe from "three-globe";
 
-import oceanFrag from "assets/shaders/oceanFrag.glsl";
-import oceanVert from "assets/shaders/oceanVert.glsl";
 import { COLORS } from "~~/constants"
 import { removeAccents } from "~~/utils/typo"
+
+const ELEVATION_MAP = "/img/elevation_map_13_40-100.webp";
+const TOPOLOGY_MAP = "/img/earth-topology.webp";
 
 export default class Globe {
   /*
@@ -17,7 +18,6 @@ export default class Globe {
     this.container.matrixAutoUpdate = false;
     this.scene = _option.scene;
     this.camera = _option.camera;
-    this.time = _option.time;
     this.$canvas = _option.$canvas;
     this.sizes = _option.sizes;
 
@@ -26,10 +26,8 @@ export default class Globe {
     this.ringsOnScene = [];
     this.arrayOfMeshesToCast = []
     this.init();
-    // this.setupSea();
 
     this.updateCountry = this.updateCountry.bind(this);
-    this.update = this.update.bind(this);
 
     this.isPointerDown = false;
     this.isCursorMoved = false;
@@ -49,26 +47,35 @@ export default class Globe {
       waitForGlobeReady: true,
       animateIn: true,
     })
-      .bumpImageUrl("/img/elevation_map_13_40-100.webp")
-      .polygonAltitude(0.03)
-      .polygonStrokeColor(() => "#ffffff")
+      .bumpImageUrl(TOPOLOGY_MAP)
       .showAtmosphere(true)
-      .atmosphereColor("#308D98")
-      .atmosphereAltitude(0.5)
-      .hexPolygonColor("#ffffff");
+      .atmosphereColor("#5FB6D4")
+      .atmosphereAltitude(0.32);
+
+    const countries = await fetch("/data/countries.json").then((r) => r.json());
+
+    this.globe
+      .polygonsData(countries.features)
+      .polygonAltitude(0.02)
+      .polygonCapColor(() => "rgba(0, 0, 0, 0)")
+      .polygonSideColor(() => "rgba(0, 0, 0, 0)")
+      .polygonStrokeColor(() => "#8ea3b8");
 
     let loader = new THREE.TextureLoader();
+    const elevation = loader.load(ELEVATION_MAP);
 
     const globeMaterial = this.globe.globeMaterial();
-    globeMaterial.color = new THREE.Color(0xffffff);
-    globeMaterial.emissive = new THREE.Color(0xffffff);
-    globeMaterial.emissiveIntensity = 0.3;
+    // The elevation map is white-ish land on black ocean, so using it as the
+    // colour map is what separates the two. Everything else stays dark and
+    // lets the three directional lights carve the relief.
+    globeMaterial.map = elevation;
+    globeMaterial.color = new THREE.Color(0x8d9aa8);
+    globeMaterial.emissive = new THREE.Color(0x0a1826);
+    globeMaterial.emissiveIntensity = 0.55;
     globeMaterial.shininess = 0.2;
 
-    const displacement = await loader.load("/img/elevation_map_13_40-100.webp");
-
-    globeMaterial.displacementMap = displacement;
-    globeMaterial.displacementScale = 4;
+    globeMaterial.displacementMap = elevation;
+    globeMaterial.displacementScale = 1.2;
     globeMaterial.displacementBias = 0.3;
     globeMaterial.lights = true;
 
@@ -110,9 +117,8 @@ export default class Globe {
 
     const ringColor = COLORS.find(el => el.label === removeAccents(currentData.type))?.hex.primary;
     const ringRgb = hexRgb(ringColor);
-    const higherNumber = Math.min(...[ringRgb.red, ringRgb.green, ringRgb.blue]);
 
-    const colorInterpolator = t => `rgba(${ringRgb.red - higherNumber}, ${ringRgb.green - higherNumber}, ${ringRgb.blue - higherNumber}, ${1 - t})`;
+    const colorInterpolator = t => `rgba(${ringRgb.red}, ${ringRgb.green}, ${ringRgb.blue}, ${1 - t})`;
 
     const globeCenter = this.scene.instance.localToWorld(new THREE.Vector3(0, 0, 0)); // translate from local to world coords
 
@@ -241,92 +247,6 @@ export default class Globe {
 		}
   }
 
-  // ADD WATER
-  setupSea() {
-    const geometrySea = new THREE.SphereGeometry(20.3, 256, 256);
-    const geometryWaves = new THREE.SphereGeometry(14.3, 512, 512);
-
-    const material = new THREE.MeshStandardMaterial({
-      color: 0xebebeb,
-      metalness: 0,
-      roughness: 1,
-    });
-
-    const uniforms = {
-      // topColor: { value: new THREE.Color(SKY_COLOR) },
-      // bottomColor: { value: new THREE.Color(GROUND_COLOR) }
-    };
-
-    this.waveMat = new THREE.RawShaderMaterial({
-      uniforms: {
-        uTime: { value: this.time },
-        uStrength: { value: 10 },
-        uScale: { value: 5 },
-        depthNoise: { value: 10 },
-      },
-      vertexShader: oceanVert,
-      fragmentShader: oceanFrag,
-      transparent: true,
-      depthWrite: true,
-    });
-
-    // this.waveMat.lights = true;
-
-    const waves = new THREE.Mesh(geometryWaves, this.waveMat);
-    const sea = new THREE.Mesh(geometrySea, material);
-
-    sea.receiveShadow = true;
-    sea.castShadow = true;
-
-    waves.receiveShadow = true;
-    waves.castShadow = true;
-    // waves.position.x = 30;
-
-    this.scene.instance.add(waves);
-    // this.scene.instance.add(sea);
-  }
-
-  update(time) {
-    this.time = time;
-    this.waveMat.uniforms.uTime.value = this.time / 15;
-  }
-
-  // DRAFTS
-  setupArc() {
-    setTimeout(() => {
-      this.globe
-        .arcsData(travelHistory.flights)
-        .arcColor((e) => {
-          return e.status ? "#9cff00" : "#FF4000";
-        })
-        .arcAltitude((e) => {
-          return e.arcAlt;
-        })
-        .arcStroke((e) => {
-          return e.status ? 0.5 : 0.3;
-        })
-        .arcDashLength(0.9)
-        .arcDashGap(4)
-        .arcDashAnimateTime(1000)
-        .arcsTransitionDuration(1000)
-        .arcDashInitialGap((e) => e.order * 1)
-        .labelsData(airportHistory.airports)
-        .labelColor(() => "#ffcb21")
-        .labelDotOrientation((e) => {
-          return e.text === "ALA" ? "top" : "right";
-        })
-        .labelDotRadius(0.3)
-        .labelSize((e) => e.size)
-        .labelText("city")
-        .labelResolution(6)
-        .labelAltitude(0.01)
-        .pointsData(airportHistory.airports)
-        .pointColor(() => "#ffffff")
-        .pointsMerge(true)
-        .pointAltitude(0.07)
-        .pointRadius(0.05);
-    }, 1000);
-  }
 }
 
 

@@ -1,5 +1,8 @@
 {
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -10,12 +13,10 @@
   "devDependencies": {
     "nuxt": "3.0.0-rc.13",
     "sass": "^1.56.1",
-    "vite-plugin-glsl": "^0.5.4",
-    "vite-plugin-string": "^1.1.2"
+    "vite-plugin-glsl": "^0.5.4"
   },
   "dependencies": {
     "@vueuse/core": "^9.5.0",
-    "dat.gui": "^0.7.9",
     "gsap": "file:gsap-bonus.tgz",
     "hex-rgb": "^5.0.0",
     "howler": "^2.2.3",

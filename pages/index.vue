@@ -5,7 +5,6 @@
         <Timeline ref="$timeline" :EVENTS="EVENTS"  @next-poi="next"/>
         <EventInfos/>
         <WebGl ref="$webGl" @previousNewsClicked="test"/>
-        <!-- <button class="next" @click="next">Next country</button> -->
     </div>
 </template>
 
@@ -38,17 +37,3 @@ const hideLoading = () => {
 }
 
 </script>
-
-
-<style lang="scss">
-
-.next {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100px;
-    height: 20px;
-    font-family: 'Arial';
-}
-
-</style>

@@ -1,39 +1,31 @@
-@font-face {
-  font-family: 'Now';
-  font-style: normal;
-  font-weight: 300;
-  src: url(../fonts/now-light-webfont.woff) format("woff"),
-        url(../fonts/now-light-webfont.woff2) format("woff2"),
-}
+// woff2 only: every browser that runs this app supports it, and listing woff
+// first made the browser fetch the larger file while the woff2 shipped unused.
+// Weights 400 / 500 / 800 are the ones selectors actually ask for.
 
 @font-face {
   font-family: 'Now';
   font-style: normal;
   font-weight: 400;
-  src: url(../fonts/now-regular-webfont.woff) format("woff"),
-        url(../fonts/now-regular-webfont.woff2) format("woff2"),
+  src: url(../fonts/now-regular-webfont.woff2) format('woff2');
 }
 
 @font-face {
   font-family: 'Now';
   font-style: normal;
   font-weight: 500;
-  src: url(../fonts/now-medium-webfont.woff) format("woff"),
-        url(../fonts/now-medium-webfont.woff2) format("woff2"),
+  src: url(../fonts/now-medium-webfont.woff2) format('woff2');
 }
 
 @font-face {
   font-family: 'Now';
   font-style: normal;
   font-weight: 800;
-  src: url(../fonts/now-black-webfont.woff) format("woff"),
-        url(../fonts/now-black-webfont.woff2) format("woff2"),
+  src: url(../fonts/now-black-webfont.woff2) format('woff2');
 }
 
 @font-face {
   font-family: 'Newyork';
   font-style: normal;
   font-weight: 400;
-  src: url(../fonts/newyork_personal_use-webfont.woff) format("woff"),
-        url(../fonts/newyork_personal_use-webfont.woff2) format("woff2"),
+  src: url(../fonts/newyork_personal_use-webfont.woff2) format('woff2');
 }

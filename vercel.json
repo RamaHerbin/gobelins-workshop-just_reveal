@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "NITRO_PRESET=node-server npm run generate",
+  "outputDirectory": ".output/public",
+  "rewrites": [{ "source": "/(.*)", "destination": "/200.html" }]
+}

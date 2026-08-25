@@ -40,7 +40,6 @@
             </div>
           </div>
         </div>
-        <!-- <span class='timeline__mid-tick'/> -->
       </div>
     </div>
   </div>
@@ -54,20 +53,10 @@ import { useDebounceFn, useThrottleFn } from '@vueuse/core';
 import { MONTHS } from '../constants/dates';
 import { removeAccents } from '../utils/typo';
 
-import {Howl, Howler} from 'howler';
-import { scrollSound , longswooshSound, shortswooshSound, VoxSound } from './Soundsystem';
+import { scrollSound, shortswooshSound } from './Soundsystem';
 
 
 
-// const EVENTS = [
-//   {date: '2020/2/16', type: 'santé'},
-//   {date: '2020/2/30', type: 'technologie'},
-//   {date: '2020/4/30', type: 'social'},
-//   {date: '2020/5/10', type: 'santé'},
-//   {date: '2020/6/16', type: 'santé'},
-//   {date: '2020/7/16', type: 'santé'},
-//   {date: '2020/8/16', type: 'santé'},
-// ]
 const NB_YEARS = 2;
 const NB_DAYS = NB_YEARS * 12 * 30.5 +30 +21;
 
@@ -271,7 +260,6 @@ defineExpose({onPinClick:onPinClick})
 .noselect {
   -webkit-touch-callout: none;
     -webkit-user-select: none;
-     -khtml-user-select: none;
        -moz-user-select: none;
         -ms-user-select: none;
             user-select: none;
@@ -317,16 +305,6 @@ defineExpose({onPinClick:onPinClick})
     width: 100%;
   }
 
-  // &__mid-tick {
-  //   position: absolute;
-  //   z-index: 2;
-  //   left: 50%;
-  //   bottom: 0;
-  //   transform: translateX(-50%);
-  //   width: 3px;
-  //   height: 40px;
-  //   background-color: #D9D9D9;
-  // }
 }
 
 .arrows {
@@ -373,10 +351,14 @@ defineExpose({onPinClick:onPinClick})
     display: flex;
     flex-direction: column;
 
+    // --color-secondary / --color-tertiary exist in $colors but nothing reads
+    // them, so only primary is emitted.
     @each $color-label, $degrees in $colors {
       &--c-#{$color-label} {
         @each $degree-label, $degree in $degrees {
-          --color-#{$degree-label}: #{$degree};
+          @if $degree-label == 'primary' {
+            --color-#{$degree-label}: #{$degree};
+          }
         }
       }
     }

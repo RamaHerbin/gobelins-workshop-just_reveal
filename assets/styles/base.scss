@@ -32,18 +32,3 @@ p {
   font-weight: 400;
   line-height: 1.5;
 }
-
-.remove-font-top {
-  position: relative;
-  bottom: 0.05em;
-}
-
-.hide-block {
-  display: block;
-  overflow: hidden;
-  position: relative;
-
-  > * {
-    display: block;
-  }
-}
